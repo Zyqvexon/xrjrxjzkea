@@ -5433,6 +5433,8 @@ HubChangelog = {
 		Version = "v" .. HubVersion,
 		Title = "Optimization & Stability",
 		Items = {
+			"Redesigned notifications as compact rectangular cards in the bottom-right corner, with a status icon, title, and message; fade-and-slide animations; stacking; hover-to-pause timers; and tap-to-dismiss. Cards follow the active theme, with snow caps on Christmas.",
+			"Refreshed the default theme with a black, graphite, and white palette. Christmas theme colors are unchanged.",
 			"Sped up search and sorting: each query is processed once per search, filters run only on matching scripts, and date-based sorts no longer recalculate dates on every comparison.",
 			"Fixed the panel and open popups not following screen-size changes after the game replaced the camera.",
 			"Made the FPS counter more accurate by measuring over the exact sampling interval, and cached the ping reading.",
@@ -5444,8 +5446,6 @@ HubChangelog = {
 		Version = "v2.0.8",
 		Title = "UI Redesign, Optimization & Stability",
 		Items = {
-			"Redesigned notifications as compact rectangular cards in the bottom-right corner, with a status icon, title, and message; fade-and-slide animations; stacking; hover-to-pause timers; and tap-to-dismiss. Cards follow the active theme, with snow caps on Christmas.",
-			"Refreshed the default theme with a black, graphite, and white palette. Christmas theme colors are unchanged.",
 			"Aligned the Christmas and Default themes: the tree and logo share the same size and vertical position, and the header keeps identical dimensions in both.",
 			"Fixed the minimize button so its symbol is centered inside the circle at every UI scale.",
 			"Redesigned Filters and Sort Scripts with compact icon-first layouts, wrapping chips, one-tap Favorites and Clear controls, and a clear selected-order indicator.",
