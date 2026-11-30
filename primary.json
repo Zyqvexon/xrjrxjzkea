@@ -13,7 +13,28 @@
       "Farming",
       "Automation"
     ]
-  },   
+  },  
+  {
+  "Name": "One Block Horrors But Gun",
+  "Description": "Explore entity information with ESP features, including name labels, hitbox outlines, tracer lines, distance indicators, hostile mobs, passive animals, dropped items, XP orbs, and end crystals. Manage your Journal and Badges with automatic reward claiming, progress tracking, and customizable check intervals.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/016.lua",
+  "ImageAssetId": "rbxassetid://124061372531616",
+  "TagType": "HOT",
+  "LastUpdated": 1796040103,
+  "PlaceId": 101616003958148,
+  "Category": "Horror",
+  "Tags": [
+    "Horror",
+    "Survival",
+    "Entity ESP",
+    "ESP",
+    "Journal",
+    "Auto Claim",
+    "Badges",
+    "Progression",
+    "Customization"
+  ]
+  }, 
   {
   "Name": "Cast For Fish!",
   "Description": "Cast your line, catch rare fish, and build your own fishing pond! Explore different zones, discover 182 unique fish, unlock rare mutations, upgrade your rods and bait, train your Cast Power, and earn passive income from your catches.",
