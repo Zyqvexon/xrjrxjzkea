@@ -4,8 +4,17 @@
     "Description": "Prevents the player from being marked AFK.",
     "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/qzvnakxjwe/refs/heads/main/AntiAFK",
     "ImageAssetId": "rbxassetid://115117959294220",
-    "TagType": "UPDATED",
+    "TagType": "NONE",
     "LastUpdated": 1790519403,
+    "PlaceId": 0
+  },
+  {
+    "Name": "Velox Hub Commands",
+    "Description": "Still has bugs but some commands works",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/017.lua",
+    "ImageAssetId": "rbxassetid://77869787472296",
+    "TagType": "HOT",
+    "LastUpdated": 1796124934,
     "PlaceId": 0
   }
 ]
