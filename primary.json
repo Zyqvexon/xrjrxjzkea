@@ -15,6 +15,28 @@
     ]
   },  
   {
+  "Name": "TTK Testing [INFECTED]",
+  "Description": "Use Rage Bot targeting with ESP visualization for players, bots, and zombies. Includes configurable target checks, aim prediction, zero spread, recoil suppression, automatic firing, and ESP overlays with labels, boxes, tracers, and highlights. Includes cleanup and unload functionality.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/019.lua",
+  "ImageAssetId": "rbxassetid://138712602701049",
+  "TagType": "HOT",
+  "LastUpdated": 1796466671,
+  "PlaceId": 120189115846709,
+  "Category": "Shooter",
+  "Tags": ["Shooter", "FPS", "Rage Bot", "ESP", "Players", "Bots", "Zombies", "Aim Prediction", "Customization"]
+  }, 
+  {
+  "Name": "Half Punch",
+  "Description": "Enhance combat and movement with Kill Aura, configurable attack range and cooldown, target part selection, Auto Guard, Unbreakable Balance, No Wall Slam, and Custom Knockup settings. Includes flight, movement and jump multipliers, air control, no clip, infinite stamina, and an unload option.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/018.lua",
+  "ImageAssetId": "rbxassetid://89755381779265",
+  "TagType": "HOT",
+  "LastUpdated": 1796466671,
+  "PlaceId": 73547227876007,
+  "Category": "Fighting",
+  "Tags": ["Fighting", "Combat", "Kill Aura", "Auto Guard", "Movement", "Flight", "No Clip", "Stamina", "Customization"]
+  },
+  {
   "Name": "One Block Horrors But Gun",
   "Description": "Explore entity information with ESP features, including name labels, hitbox outlines, tracer lines, distance indicators, hostile mobs, passive animals, dropped items, XP orbs, and end crystals. Manage your Journal and Badges with automatic reward claiming, progress tracking, and customizable check intervals.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/016.lua",
