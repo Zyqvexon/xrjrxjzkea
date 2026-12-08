@@ -15,6 +15,28 @@
     ]
   },  
   {
+  "Name": "Catch a Sandworm",
+  "Description": "Explore the desert, launch yourself across the map, and catch giant sandworms. Train to launch farther, upgrade your thumper, collect different worms, and unlock new zones.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/020.lua",
+  "ImageAssetId": "rbxassetid://109244332016415",
+  "TagType": "HOT",
+  "LastUpdated": 1796711618,
+  "PlaceId": 73434445766755,
+  "Category": "Simulator",
+  "Tags": ["Simulator", "Tycoon", "Sandworm", "Collection", "Progression", "Exploration"]
+  },
+  {
+  "Name": "[UPD 3] Anime Pixel Legends",
+  "Description": "Summon anime-inspired pixel heroes, build your team, and battle through story stages, raids, and endless waves. Features hero awakening, gear, crests, guilds, pets, trading, boss battles, and offline rewards.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/021.lua",
+  "ImageAssetId": "rbxassetid://97132497810745",
+  "TagType": "UPDATED",
+  "LastUpdated": 1796711618,
+  "PlaceId": 127888232241302,
+  "Category": "RPG",
+  "Tags": ["Anime", "RPG", "Pixel", "Heroes", "Summoning", "Raids", "Guilds", "Pets", "Trading", "Progression"]
+  },
+  {
   "Name": "TTK Testing [INFECTED]",
   "Description": "Use Rage Bot targeting with ESP visualization for players, bots, and zombies. Includes configurable target checks, aim prediction, zero spread, recoil suppression, automatic firing, and ESP overlays with labels, boxes, tracers, and highlights. Includes cleanup and unload functionality.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/018.lua",
