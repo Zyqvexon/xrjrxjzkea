@@ -13,146 +13,173 @@
       "Farming",
       "Automation"
     ]
-  },  
-  {
-  "Name": "[UPD3] Anime Pixel Defense",
-  "Description": "Summon anime-inspired units, build your team, and defend against waves of enemies. Progress through stages, upgrade your units, and unlock stronger characters to improve your team's combat power.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/023.lua",
-  "ImageAssetId": "rbxassetid://85495814415042",
-  "TagType": "HOT",
-  "LastUpdated": 1797240173,
-  "PlaceId": 119794779241962,
-  "Category": "Tower Defense",
-  "Tags": ["Anime", "Pixel", "Tower Defense", "Units", "Summoning", "Stages", "Upgrades", "Progression"]
   },
   {
-  "Name": "Catch a Sandworm",
-  "Description": "Explore the desert, launch yourself across the map, and catch giant sandworms. Train to launch farther, upgrade your thumper, collect different worms, and unlock new zones.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/020.lua",
-  "ImageAssetId": "rbxassetid://109244332016415",
-  "TagType": "NONE",
-  "LastUpdated": 1796711618,
-  "PlaceId": 73434445766755,
-  "Category": "Simulator",
-  "Tags": ["Simulator", "Tycoon", "Sandworm", "Collection", "Progression", "Exploration"]
+    "Name": "Catch a Sandworm",
+    "Description": "Explore the desert, launch yourself across the map, and catch giant sandworms. Train to launch farther, upgrade your thumper, collect different worms, and unlock new zones.",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/020.lua",
+    "ImageAssetId": "rbxassetid://109244332016415",
+    "TagType": "NONE",
+    "LastUpdated": 1796711618,
+    "PlaceId": 73434445766755,
+    "Category": "Simulator",
+    "Tags": [
+      "Simulator",
+      "Tycoon",
+      "Sandworm",
+      "Collection",
+      "Progression",
+      "Exploration"
+    ]
   },
   {
-  "Name": "[UPD 3] Anime Pixel Legends",
-  "Description": "Summon anime-inspired pixel heroes, build your team, and battle through story stages, raids, and endless waves. Features hero awakening, gear, crests, guilds, pets, trading, boss battles, and offline rewards.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/021.lua",
-  "ImageAssetId": "rbxassetid://97132497810745",
-  "TagType": "NONE",
-  "LastUpdated": 1796711618,
-  "PlaceId": 127888232241302,
-  "Category": "RPG",
-  "Tags": ["Anime", "RPG", "Pixel", "Heroes", "Summoning", "Raids", "Guilds", "Pets", "Trading", "Progression"]
+    "Name": "[UPD 3] Anime Pixel Legends",
+    "Description": "Summon anime-inspired pixel heroes, build your team, and battle through story stages, raids, and endless waves. Features hero awakening, gear, crests, guilds, pets, trading, boss battles, and offline rewards.",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/021.lua",
+    "ImageAssetId": "rbxassetid://97132497810745",
+    "TagType": "HOT",
+    "LastUpdated": 1796711618,
+    "PlaceId": 127888232241302,
+    "Category": "RPG",
+    "Tags": [
+      "Anime",
+      "RPG",
+      "Pixel",
+      "Heroes",
+      "Summoning",
+      "Raids",
+      "Guilds",
+      "Pets",
+      "Trading",
+      "Progression"
+    ]
   },
   {
-  "Name": "TTK Testing [INFECTED]",
-  "Description": "Use Rage Bot targeting with ESP visualization for players, bots, and zombies. Includes configurable target checks, aim prediction, zero spread, recoil suppression, automatic firing, and ESP overlays with labels, boxes, tracers, and highlights. Includes cleanup and unload functionality.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/018.lua",
-  "ImageAssetId": "rbxassetid://138712602701049",
-  "TagType": "NONE",
-  "LastUpdated": 1796466671,
-  "PlaceId": 120189115846709,
-  "Category": "Shooter",
-  "Tags": ["Shooter", "FPS", "Rage Bot", "ESP", "Players", "Bots", "Zombies", "Aim Prediction", "Customization"]
-  }, 
-  {
-  "Name": "Half Punch",
-  "Description": "Enhance combat and movement with Kill Aura, configurable attack range and cooldown, target part selection, Auto Guard, Unbreakable Balance, No Wall Slam, and Custom Knockup settings. Includes flight, movement and jump multipliers, air control, no clip, infinite stamina, and an unload option.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/019.lua",
-  "ImageAssetId": "rbxassetid://89755381779265",
-  "TagType": "NONE",
-  "LastUpdated": 1796466671,
-  "PlaceId": 73547227876007,
-  "Category": "Fighting",
-  "Tags": ["Fighting", "Combat", "Kill Aura", "Auto Guard", "Movement", "Flight", "No Clip", "Stamina", "Customization"]
+    "Name": "TTK Testing [INFECTED]",
+    "Description": "Use Rage Bot targeting with ESP visualization for players, bots, and zombies. Includes configurable target checks, aim prediction, zero spread, recoil suppression, automatic firing, and ESP overlays with labels, boxes, tracers, and highlights. Includes cleanup and unload functionality.",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/018.lua",
+    "ImageAssetId": "rbxassetid://138712602701049",
+    "TagType": "NONE",
+    "LastUpdated": 1796466671,
+    "PlaceId": 120189115846709,
+    "Category": "Shooter",
+    "Tags": [
+      "Shooter",
+      "FPS",
+      "Rage Bot",
+      "ESP",
+      "Players",
+      "Bots",
+      "Zombies",
+      "Aim Prediction",
+      "Customization"
+    ]
   },
   {
-  "Name": "One Block Horrors But Gun",
-  "Description": "Explore entity information with ESP features, including name labels, hitbox outlines, tracer lines, distance indicators, hostile mobs, passive animals, dropped items, XP orbs, and end crystals. Manage your Journal and Badges with automatic reward claiming, progress tracking, and customizable check intervals.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/016.lua",
-  "ImageAssetId": "rbxassetid://124061372531616",
-  "TagType": "NONE",
-  "LastUpdated": 1796040103,
-  "PlaceId": 0,
-  "Category": "Horror",
-  "Tags": [
-    "Horror",
-    "Survival",
-    "Entity ESP",
-    "ESP",
-    "Journal",
-    "Auto Claim",
-    "Badges",
-    "Progression",
-    "Customization"
-  ]
-  }, 
-  {
-  "Name": "Cast For Fish!",
-  "Description": "Cast your line, catch rare fish, and build your own fishing pond! Explore different zones, discover 182 unique fish, unlock rare mutations, upgrade your rods and bait, train your Cast Power, and earn passive income from your catches.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/014.lua",
-  "ImageAssetId": "rbxassetid://126007169230268",
-  "TagType": "NONE",
-  "LastUpdated": 1795779204,
-  "PlaceId": 131424283721618,
-  "Category": "Tycoon",
-  "Tags": [
-    "Simulation",
-    "Tycoon",
-    "Fishing",
-    "Fish Collection",
-    "Mutations",
-    "Upgrades",
-    "Progression",
-    "Passive Income",
-    "Exploration",
-    "Index Collection"
-  ]
+    "Name": "Half Punch",
+    "Description": "Enhance combat and movement with Kill Aura, configurable attack range and cooldown, target part selection, Auto Guard, Unbreakable Balance, No Wall Slam, and Custom Knockup settings. Includes flight, movement and jump multipliers, air control, no clip, infinite stamina, and an unload option.",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/019.lua",
+    "ImageAssetId": "rbxassetid://89755381779265",
+    "TagType": "NONE",
+    "LastUpdated": 1796466671,
+    "PlaceId": 73547227876007,
+    "Category": "Fighting",
+    "Tags": [
+      "Fighting",
+      "Combat",
+      "Kill Aura",
+      "Auto Guard",
+      "Movement",
+      "Flight",
+      "No Clip",
+      "Stamina",
+      "Customization"
+    ]
   },
   {
-  "Name": "[🎲] Roll Your Heroes",
-  "Description": "Roll 3000+ unique heroes, build your dream team, battle powerful bosses, and conquer endless stages! Collect rare heroes, fuse them to increase their stars, upgrade your luck and damage, and unlock more team slots through prestige.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/012.lua",
-  "ImageAssetId": "rbxassetid://77546692756033",
-  "TagType": "NONE",
-  "LastUpdated": 1795760205,
-  "PlaceId": 116401445503772,
-  "Category": "Simulation",
-  "Tags": [
-    "Simulation",
-    "Simulator",
-    "Heroes",
-    "Collection",
-    "Team Building",
-    "Fusion",
-    "Boss Battles",
-    "Progression",
-    "Prestige",
-    "Incremental"
-  ]
-  }, 
+    "Name": "One Block Horrors But Gun",
+    "Description": "Explore entity information with ESP features, including name labels, hitbox outlines, tracer lines, distance indicators, hostile mobs, passive animals, dropped items, XP orbs, and end crystals. Manage your Journal and Badges with automatic reward claiming, progress tracking, and customizable check intervals.",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/016.lua",
+    "ImageAssetId": "rbxassetid://124061372531616",
+    "TagType": "NONE",
+    "LastUpdated": 1796040103,
+    "PlaceId": 0,
+    "Category": "Horror",
+    "Tags": [
+      "Horror",
+      "Survival",
+      "Entity ESP",
+      "ESP",
+      "Journal",
+      "Auto Claim",
+      "Badges",
+      "Progression",
+      "Customization"
+    ]
+  },
   {
-  "Name": "Throw Food For Animals",
-  "Description": "Throw food as far as you can to attract and collect animals from different areas! Earn money from your animals, buy better food to attract rarer animals, train your Throw Power, and unlock new areas with stronger and rarer animals.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/013.lua",
-  "ImageAssetId": "rbxassetid://123958946000050",
-  "TagType": "NONE",
-  "LastUpdated": 1795176310,
-  "PlaceId": 120219252362013,
-  "Category": "Simulator",
-  "Tags": [
-    "Simulator",
-    "Tycoon",
-    "Animals",
-    "Food Throwing",
-    "Collection",
-    "Pets",
-    "Progression"
-  ]
-  }, 
+    "Name": "Cast For Fish!",
+    "Description": "Cast your line, catch rare fish, and build your own fishing pond! Explore different zones, discover 182 unique fish, unlock rare mutations, upgrade your rods and bait, train your Cast Power, and earn passive income from your catches.",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/014.lua",
+    "ImageAssetId": "rbxassetid://126007169230268",
+    "TagType": "NONE",
+    "LastUpdated": 1795779204,
+    "PlaceId": 131424283721618,
+    "Category": "Tycoon",
+    "Tags": [
+      "Simulation",
+      "Tycoon",
+      "Fishing",
+      "Fish Collection",
+      "Mutations",
+      "Upgrades",
+      "Progression",
+      "Passive Income",
+      "Exploration",
+      "Index Collection"
+    ]
+  },
+  {
+    "Name": "[🎲] Roll Your Heroes",
+    "Description": "Roll 3000+ unique heroes, build your dream team, battle powerful bosses, and conquer endless stages! Collect rare heroes, fuse them to increase their stars, upgrade your luck and damage, and unlock more team slots through prestige.",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/012.lua",
+    "ImageAssetId": "rbxassetid://77546692756033",
+    "TagType": "NONE",
+    "LastUpdated": 1795760205,
+    "PlaceId": 116401445503772,
+    "Category": "Simulation",
+    "Tags": [
+      "Simulation",
+      "Simulator",
+      "Heroes",
+      "Collection",
+      "Team Building",
+      "Fusion",
+      "Boss Battles",
+      "Progression",
+      "Prestige",
+      "Incremental"
+    ]
+  },
+  {
+    "Name": "Throw Food For Animals",
+    "Description": "Throw food as far as you can to attract and collect animals from different areas! Earn money from your animals, buy better food to attract rarer animals, train your Throw Power, and unlock new areas with stronger and rarer animals.",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/013.lua",
+    "ImageAssetId": "rbxassetid://123958946000050",
+    "TagType": "NONE",
+    "LastUpdated": 1795176310,
+    "PlaceId": 120219252362013,
+    "Category": "Simulator",
+    "Tags": [
+      "Simulator",
+      "Tycoon",
+      "Animals",
+      "Food Throwing",
+      "Collection",
+      "Pets",
+      "Progression"
+    ]
+  },
   {
     "Name": "[🎃] Steal A Pet And Ride It",
     "Description": "Automate your gameplay with Velox Hub! Enjoy convenient features designed to improve your gaming experience. More improvements and updates are coming.",
@@ -205,21 +232,21 @@
     ]
   },
   {
-  "Name": "[✨] Tap Simulator REBORN",
-  "Description": "Still in beta! Features are actively being developed, so expect ongoing updates, improvements, and possible changes.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/008.lua",
-  "ImageAssetId": "rbxassetid://102592525951128",
-  "TagType": "NONE",
-  "LastUpdated": 1793527070,
-  "PlaceId": 72858262610964,
-  "Category": "Simulator",
-  "Tags": [
-    "Simulator",
-    "Auto Tap",
-    "Auto Farm",
-    "Progression",
-    "Beta"
-  ]
+    "Name": "[✨] Tap Simulator REBORN",
+    "Description": "Still in beta! Features are actively being developed, so expect ongoing updates, improvements, and possible changes.",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/008.lua",
+    "ImageAssetId": "rbxassetid://102592525951128",
+    "TagType": "NONE",
+    "LastUpdated": 1793527070,
+    "PlaceId": 72858262610964,
+    "Category": "Simulator",
+    "Tags": [
+      "Simulator",
+      "Auto Tap",
+      "Auto Farm",
+      "Progression",
+      "Beta"
+    ]
   },
   {
     "Name": "[NEW‼️] Bike For Egg!",
@@ -289,8 +316,8 @@
       "Automation",
       "Progression"
     ]
-    },
-    {
+  },
+  {
     "Name": "Flee the Facility",
     "Description": "Unlock exploit-style utilities, gameplay enhancements, and convenient controls designed to improve your Flee the Facility experience.",
     "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/002.lua",
@@ -344,22 +371,22 @@
     ]
   },
   {
-  "Name": "🎃 Muscle Legends",
-  "Description": "Train your strength, lift weights, unlock powerful pets, battle other players, and become the strongest in Muscle Legends.",
-  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/qzvnakxjwe/refs/heads/main/MuscleLegends",
-  "ImageAssetId": "rbxassetid://96395721489137",
-  "TagType": "NONE",
-  "LastUpdated": "1791692253",
-  "PlaceId": 0,
-  "Category": "Simulation",
-  "Tags": [
-    "Muscle",
-    "Training",
-    "Strength",
-    "Pets",
-    "Fighting",
-    "Upgrades"
-  ]
+    "Name": "🎃 Muscle Legends",
+    "Description": "Train your strength, lift weights, unlock powerful pets, battle other players, and become the strongest in Muscle Legends.",
+    "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/qzvnakxjwe/refs/heads/main/MuscleLegends",
+    "ImageAssetId": "rbxassetid://96395721489137",
+    "TagType": "NONE",
+    "LastUpdated": "1791692253",
+    "PlaceId": 0,
+    "Category": "Simulation",
+    "Tags": [
+      "Muscle",
+      "Training",
+      "Strength",
+      "Pets",
+      "Fighting",
+      "Upgrades"
+    ]
   },
   {
     "Name": "[🎃] Spot the Fake For Anime",
@@ -1037,7 +1064,7 @@
     "Description": "A temporary no-key script while the main script is still in development.",
     "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/qzvnakxjwe/refs/heads/main/StealAnEgg",
     "ImageAssetId": "rbxassetid://99167825730320",
-    "TagType": "UPDATED",
+    "TagType": "NONE",
     "LastUpdated": 1791716710,
     "PlaceId": 107778070777162,
     "Category": "Eggs",
