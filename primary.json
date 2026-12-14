@@ -15,6 +15,17 @@
     ]
   },  
   {
+  "Name": "[UPD3] Anime Pixel Defense",
+  "Description": "Summon anime-inspired units, build your team, and defend against waves of enemies. Progress through stages, upgrade your units, and unlock stronger characters to improve your team's combat power.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/023.lua",
+  "ImageAssetId": "rbxassetid://85495814415042",
+  "TagType": "HOT",
+  "LastUpdated": 1797240173,
+  "PlaceId": 119794779241962,
+  "Category": "Tower Defense",
+  "Tags": ["Anime", "Pixel", "Tower Defense", "Units", "Summoning", "Stages", "Upgrades", "Progression"]
+  },
+  {
   "Name": "Catch a Sandworm",
   "Description": "Explore the desert, launch yourself across the map, and catch giant sandworms. Train to launch farther, upgrade your thumper, collect different worms, and unlock new zones.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/020.lua",
