@@ -15,6 +15,17 @@
     ]
   },
   {
+  "Name": "Think Fast! Word Duel",
+  "Description": "Challenge other players in a fast-paced word duel. Get a random letter and complete five different categories with matching answers before your opponents. Race to finish first, test your vocabulary, and compete in 1v1, 3-player, 4-player, or 8-player matches.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/024.lua",
+  "ImageAssetId": "rbxassetid://103327516699833",
+  "TagType": "HOT",
+  "LastUpdated": 1797331150,
+  "PlaceId": 73228667647696,
+  "Category": "Puzzle",
+  "Tags": ["Puzzle", "Word Game", "Trivia", "Vocabulary", "Multiplayer", "Duel", "Brain Game", "Competition"]
+  },
+  {
   "Name": "[UPD3] Anime Pixel Defense",
   "Description": "Summon anime-inspired units, build your team, and defend against waves of enemies. Progress through stages, upgrade your units, and unlock stronger characters to improve your team's combat power.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/022.lua",
