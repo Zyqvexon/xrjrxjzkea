@@ -15,6 +15,17 @@
     ]
   },
   {
+  "Name": "TROLL Hug Stairs",
+  "Description": "Climb 1,000 stairs, grab and carry other players, help friends reach the top, or troll opponents by trapping them and sending them back down. Features interactive multiplayer gameplay, jail mechanics, and stair-climbing challenges.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/023.lua",
+  "ImageAssetId": "rbxassetid://81921625771853",
+  "TagType": "HOT",
+  "LastUpdated": 1797343595,
+  "PlaceId": 127663147015342,
+  "Category": "Obby",
+  "Tags": ["Obby", "Multiplayer", "Trolling", "Climbing", "Stairs", "Carry", "Jail", "Challenge"]
+  },
+  {
   "Name": "Think Fast! Word Duel",
   "Description": "Challenge other players in a fast-paced word duel. Get a random letter and complete five different categories with matching answers before your opponents. Race to finish first, test your vocabulary, and compete in 1v1, 3-player, 4-player, or 8-player matches.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/024.lua",
