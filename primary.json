@@ -15,6 +15,17 @@
     ]
   },
   {
+  "Name": "[🌲] Climb The Leaderboard",
+  "Description": "Tap to earn clicks and compete for the number one leaderboard position. Hatch pets from eggs, upgrade them to Golden and Rainbow versions, unlock new worlds, and rebirth to gain powerful multipliers. Climb the rankings and unlock exclusive rewards.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/025.lua",
+  "ImageAssetId": "rbxassetid://85637405637261",
+  "TagType": "HOT",
+  "LastUpdated": 1797430808,
+  "PlaceId": 76208781432953,
+  "Category": "Simulator",
+  "Tags": ["Simulator", "Leaderboard", "Clicker", "Pets", "Eggs", "Rebirth", "Upgrades", "Progression"]
+}, 
+  {
   "Name": "TROLL Hug Stairs",
   "Description": "Climb 1,000 stairs, grab and carry other players, help friends reach the top, or troll opponents by trapping them and sending them back down. Features interactive multiplayer gameplay, jail mechanics, and stair-climbing challenges.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/023.lua",
