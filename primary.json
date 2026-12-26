@@ -15,6 +15,17 @@
     ]
   },
   {
+  "Name": "[💬] Word Battle",
+  "Description": "Test your vocabulary by creating words that start with the given letter. Avoid repeating words, use boosts to gain more thinking time, and compete on the global leaderboards. Includes solo play, multiplayer matches, and word challenges across multiple supported languages.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/029.lua",
+  "ImageAssetId": "rbxassetid://108479388868254",
+  "TagType": "HOT",
+  "LastUpdated": 1798275316,
+  "PlaceId": 74300432420573,
+  "Category": "Puzzle",
+  "Tags": ["Puzzle", "Word Game", "Vocabulary", "Multiplayer", "Solo", "Leaderboard", "Boosts", "Competition"]
+},
+  {
   "Name": "Destroy Planets for Powers!",
   "Description": "Train your power by punching training bags, destroy planets to collect ore, and upgrade your spaceship to unlock stronger training equipment. Discover powerful abilities like Meteor Smash and Black Hole, rank up, and explore new galaxies.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/027.lua",
