@@ -15,6 +15,17 @@
     ]
   },
   {
+  "Name": "[🎇] Firecrackers Sim",
+  "Description": "Light firecrackers with your friends! Place a firecracker, light it, and run. Every bang earns you money and XP. Start with small crackers, level up, and unlock bigger ones like SCREAM 100, COBRA 8, DumBum and more. Experiment with props, complete missions, claim daily rewards, and become the loudest player in town.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/031.lua",
+  "ImageAssetId": "rbxassetid://107155172762952",
+  "TagType": "HOT",
+  "LastUpdated": 1798376429,
+  "PlaceId": 114176802449934,
+  "Category": "Simulation",
+  "Tags": ["Firecrackers", "Fireworks", "Simulation", "Pyro", "Explosion", "Upgrades", "Props", "Daily Rewards", "Missions", "Leaderboard"]
+},
+  {
   "Name": "[💬] Word Battle",
   "Description": "Test your vocabulary by creating words that start with the given letter. Avoid repeating words, use boosts to gain more thinking time, and compete on the global leaderboards. Includes solo play, multiplayer matches, and word challenges across multiple supported languages.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/029.lua",
