@@ -15,6 +15,28 @@
     ]
   },
   {
+  "Name": "Anomaly Elevator",
+  "Description": "Enter a mysterious elevator and explore strange floors filled with unusual events and unexpected encounters. Observe your surroundings, identify anomalies, and survive each strange experience as you progress through the elevator.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/033.lua",
+  "ImageAssetId": "rbxassetid://111280948607884",
+  "TagType": "HOT",
+  "LastUpdated": 1798527110,
+  "PlaceId": 133967258170017,
+  "Category": "Horror",
+  "Tags": ["Horror", "Anomaly", "Elevator", "Survival", "Mystery", "Exploration", "Challenge"]
+}, 
+  {
+  "Name": "Pull a Seed",
+  "Description": "Plant mystery seeds, grow different plants, and discover what you can pull from the soil. Improve your luck, water plants to speed up growth, explore multiple soil layers, collect rare plants, discover weather mutations, and earn rewards through progression.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/034.lua",
+  "ImageAssetId": "rbxassetid://96712569341689",
+  "TagType": "HOT",
+  "LastUpdated": 1798527110,
+  "PlaceId": 102393510184784,
+  "Category": "Simulator",
+  "Tags": ["Simulator", "Seeds", "Plants", "Gardening", "Luck", "Mutations", "Collection", "Upgrades", "Progression"]
+},
+  {
   "Name": "[🎇] Firecrackers Sim",
   "Description": "Light firecrackers with your friends! Place a firecracker, light it, and run. Every bang earns you money and XP. Start with small crackers, level up, and unlock bigger ones like SCREAM 100, COBRA 8, DumBum and more. Experiment with props, complete missions, claim daily rewards, and become the loudest player in town.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/031.lua",
