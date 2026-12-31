@@ -6,7 +6,7 @@ local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
-local Library = { Version = "0.0.6", Windows = {} }
+local Library = { Version = "0.0.7", Windows = {} }
 local Util, Maid, Anim, Theme = {}, {}, {}, {}
 local Icons, Responsive, Input, Overlay = {}, {}, {}, {}
 local Base, Components, Window = {}, {}, {}
@@ -199,17 +199,25 @@ Anim.Enabled = true
 Anim.Speed = 1
 Anim.active = setmetatable({}, { __mode = "k" })
 
+local function release(inst, running)
+	if not next(running) and Anim.active[inst] == running then
+		Anim.active[inst] = nil
+	end
+end
+
 function Anim.cancel(inst, props)
 	local running = Anim.active[inst]
 	if not running then
 		return
 	end
 	for prop in pairs(props) do
-		if running[prop] then
-			running[prop]:Cancel()
+		local tween = running[prop]
+		if tween then
 			running[prop] = nil
+			tween:Cancel()
 		end
 	end
+	release(inst, running)
 end
 
 function Anim.set(inst, props)
@@ -223,6 +231,30 @@ function Anim.on()
 	return Anim.Enabled and Anim.Speed > 0 and not GuiService.ReducedMotionEnabled
 end
 
+local function start(inst, prop, value, info, group)
+	local running = Anim.active[inst] or {}
+	Anim.active[inst] = running
+	local tween = TweenService:Create(inst, info, { [prop] = value })
+	running[prop] = tween
+	group.pending = group.pending + 1
+	local connection
+	connection = tween.Completed:Connect(function(state)
+		connection:Disconnect()
+		if running[prop] == tween then
+			running[prop] = nil
+			release(inst, running)
+		end
+		group.pending = group.pending - 1
+		if state ~= Enum.PlaybackState.Completed then
+			group.cancelled = true
+		end
+		if group.pending == 0 and not group.cancelled and group.done then
+			group.done()
+		end
+	end)
+	tween:Play()
+end
+
 function Anim.play(inst, props, duration, style, direction)
 	if not Anim.on() then
 		Anim.set(inst, props)
@@ -230,28 +262,19 @@ function Anim.play(inst, props, duration, style, direction)
 	end
 	Anim.cancel(inst, props)
 	local info = TweenInfo.new((duration or 0.18) / Anim.Speed, style or Enum.EasingStyle.Quint, direction or Enum.EasingDirection.Out)
-	local tween = TweenService:Create(inst, info, props)
-	local running = Anim.active[inst] or {}
-	Anim.active[inst] = running
-	for prop in pairs(props) do
-		running[prop] = tween
+	local group = { pending = 0 }
+	for prop, value in pairs(props) do
+		start(inst, prop, value, info, group)
 	end
-	tween:Play()
-	return tween
+	return group
 end
 
-function Anim.after(tween, fn)
-	if not tween then
+function Anim.after(group, fn)
+	if not group then
 		fn()
 		return
 	end
-	local connection
-	connection = tween.Completed:Connect(function(state)
-		connection:Disconnect()
-		if state == Enum.PlaybackState.Completed then
-			fn()
-		end
-	end)
+	group.done = fn
 end
 
 local function pickFont(name, fallback)
@@ -291,6 +314,7 @@ Theme.Themes = {
 Theme.Name = "Dark"
 Theme.Current = Theme.Themes.Dark
 Theme.binds = {}
+Theme.listeners = {}
 Theme.nextId = 0
 
 function Theme.watch(owner, fn)
@@ -610,8 +634,13 @@ local function centered(icon)
 	return icon
 end
 
-function Responsive.touch()
+function Responsive.touchOnly()
 	return UserInputService.TouchEnabled and not UserInputService.MouseEnabled
+end
+
+function Responsive.touch()
+	return Responsive.touchOnly()
+		or (UserInputService.TouchEnabled and UserInputService:GetLastInputType() == Enum.UserInputType.Touch)
 end
 
 function Responsive.screen(gui)
@@ -623,12 +652,12 @@ function Responsive.screen(gui)
 	return size
 end
 
-function Responsive.mode(size, touch)
+function Responsive.mode(size)
 	local short = math.min(size.X, size.Y)
-	if (touch and short < 600) or short < 360 or size.X < 520 then
+	if (Responsive.touchOnly() and short < 600) or short < 360 or size.X < 520 then
 		return "Phone"
 	end
-	return touch and "Tablet" or "Desktop"
+	return UserInputService.TouchEnabled and "Tablet" or "Desktop"
 end
 
 function Responsive.metrics(mode, compact)
@@ -703,17 +732,23 @@ local function isDragInput(drag, input, moving)
 	return input.UserInputType == Enum.UserInputType.MouseButton1
 end
 
-function Input.endDrag()
+function Input.endDrag(root)
 	local drag = Input.drag
+	if not drag or (root and not (drag.target and drag.target:IsDescendantOf(root))) then
+		return
+	end
 	Input.drag = nil
-	if drag and drag.finish then
+	if drag.finish then
 		drag.finish()
 	end
 end
 
-function Input.beginDrag(input, move, finish)
+function Input.beginDrag(input, move, finish, target)
 	Input.endDrag()
-	Input.drag = { input = input, touch = input.UserInputType == Enum.UserInputType.Touch, move = move, finish = finish }
+	Input.drag = {
+		input = input, touch = input.UserInputType == Enum.UserInputType.Touch,
+		move = move, finish = finish, target = target,
+	}
 end
 
 local function releaseHeld(keyCode)
@@ -831,7 +866,7 @@ function Input.dragArea(area, enabled, move, done)
 			if done then
 				done()
 			end
-		end)
+		end, area)
 	end)
 end
 
@@ -1059,21 +1094,35 @@ function Overlay.notify(window, config)
 	}
 	table.insert(window.history, 1, record)
 	window.history[51] = nil
-	window:SetUnread(window.unread + 1)
+	if window.refreshHistory then
+		window.refreshHistory()
+	else
+		window:SetUnread(window.unread + 1)
+	end
 
 	local handle = {}
-	local wrap, group
+	local wrap, group, edge
 	local function limit()
-		return math.clamp(math.floor(window:Screen().Y / 110), 1, 4)
+		return math.clamp(math.floor((window:Screen().Y - (window.stackTop or 8)) / 80), 1, 4)
 	end
 	function handle.Show()
-		if handle.closed or window.destroyed then
+		if handle.shown or handle.closed or window.destroyed then
 			return
+		end
+		window:PlaceNotifications()
+		local queued = table.find(window.queue, handle)
+		if window.live >= limit() then
+			if not queued then
+				table.insert(window.queue, handle)
+			end
+			return
+		end
+		if queued then
+			table.remove(window.queue, queued)
 		end
 		window.live = window.live + 1
 		window.noteOrder = window.noteOrder + 1
 		handle.shown = true
-		window:PlaceNotifications()
 		wrap = Util.frame(window.stack, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = window.noteOrder })
 		group = Util.create("CanvasGroup", {
 			Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1,
@@ -1083,7 +1132,7 @@ function Overlay.notify(window, config)
 		local card = Util.frame(group, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 0 })
 		Theme.bind(card, { BackgroundColor3 = "Component" })
 		Theme.corner(card)
-		Theme.stroke(card)
+		edge = Theme.stroke(card)
 		local body = Util.frame(card, { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y })
 		Util.pad(body, 9, 10)
 		Util.list(body, 7)
@@ -1124,7 +1173,7 @@ function Overlay.notify(window, config)
 				local info = TweenInfo.new(duration, Enum.EasingStyle.Linear)
 				TweenService:Create(bar, info, { Size = UDim2.new(0, 0, 0, 2) }):Play()
 			end
-			task.delay(duration, handle.Close)
+			handle.timer = task.delay(duration, handle.Close)
 		end
 		Anim.play(group, { GroupTransparency = 0, Position = UDim2.fromOffset(0, 0) }, 0.28)
 	end
@@ -1133,13 +1182,25 @@ function Overlay.notify(window, config)
 			return
 		end
 		handle.closed = true
-		if not handle.shown or window.destroyed then
+		if handle.timer and handle.timer ~= coroutine.running() then
+			task.cancel(handle.timer)
+		end
+		handle.timer = nil
+		if not handle.shown then
+			local queued = table.find(window.queue, handle)
+			if queued then
+				table.remove(window.queue, queued)
+			end
+			return
+		end
+		if window.destroyed then
 			return
 		end
 		window.live = window.live - 1
 		wrap.Size = UDim2.new(1, 0, 0, wrap.AbsoluteSize.Y)
 		wrap.AutomaticSize = Enum.AutomaticSize.None
 		wrap.ClipsDescendants = true
+		Anim.play(edge, { Transparency = 1 }, 0.18)
 		Anim.play(group, { GroupTransparency = 1, Position = UDim2.fromOffset(40, 0) }, 0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 		Anim.after(Anim.play(wrap, { Size = UDim2.new(1, 0, 0, 0) }, 0.24), function()
 			wrap:Destroy()
@@ -1149,11 +1210,7 @@ function Overlay.notify(window, config)
 		end
 	end
 
-	if window.live >= limit() then
-		table.insert(window.queue, handle)
-	else
-		handle.Show()
-	end
+	handle.Show()
 	return handle
 end
 
@@ -1168,12 +1225,11 @@ function Overlay.toast(window, text, duration)
 	window.toast = toast
 	toast.TextWrapped = true
 	Util.create("UISizeConstraint", { MaxSize = Vector2.new(window:Screen().X - 24, math.huge), Parent = toast })
-	local lift = window.stack.AnchorPoint.X == 0.5 and window.stackLayout.AbsoluteContentSize.Y or 0
-	toast.Position = UDim2.new(0.5, 0, 1, -10 - lift)
+	toast.Position = UDim2.new(0.5, 0, 1, -10)
 	Theme.bind(toast, { BackgroundColor3 = "Accent", TextColor3 = "AccentText", Font = "FontMedium" })
 	Theme.round(toast)
 	Util.pad(toast, 9, 18)
-	Anim.play(toast, { Position = UDim2.new(0.5, 0, 1, -24 - lift) }, 0.25)
+	Anim.play(toast, { Position = UDim2.new(0.5, 0, 1, -24) }, 0.25)
 	task.delay(duration or 2.2, function()
 		if window.toast ~= toast then
 			return
@@ -1391,7 +1447,7 @@ function Overlay.palette(window)
 		end
 	end)
 	render("")
-	if not Responsive.touch() then
+	if not Responsive.touchOnly() then
 		task.defer(function()
 			if not overlay.closed then
 				box:CaptureFocus()
@@ -1402,7 +1458,14 @@ function Overlay.palette(window)
 end
 
 function Overlay.history(window)
-	local overlay = Overlay.push(window, {})
+	if window.historyPanel then
+		return window.historyPanel
+	end
+	local overlay = Overlay.push(window, {
+		onClose = function()
+			window.historyPanel, window.refreshHistory = nil, nil
+		end,
+	})
 	local screen = window:Screen()
 	local panel = Overlay.card(overlay, {
 		Name = "NotificationCenter", AnchorPoint = Vector2.new(1, 0),
@@ -1415,7 +1478,9 @@ function Overlay.history(window)
 	Util.text(header, "Notifications", { weight = "FontBold", size = 16, box = UDim2.fromScale(0.6, 1), auto = Enum.AutomaticSize.None })
 	local list = Util.scroller(panel, { Position = UDim2.fromOffset(0, window.metrics.Control + 8), Size = UDim2.new(1, 0, 1, -(window.metrics.Control + 8)) })
 	Util.list(list, 8)
+	local clear
 	local function render()
+		clear.Visible = #window.history > 0
 		for _, child in ipairs(list:GetChildren()) do
 			if child:IsA("GuiObject") then
 				child:Destroy()
@@ -1437,13 +1502,14 @@ function Overlay.history(window)
 			Util.text(item, record.time, { color = "SubText", size = 11, order = 3 })
 		end
 	end
-	local clear = textButton(header, window, "Clear all", false, 1, function()
+	clear = textButton(header, window, "Clear all", false, 1, function()
 		window.history = {}
 		render()
 	end)
 	clear.AnchorPoint = Vector2.new(1, 0)
 	clear.Position = UDim2.fromScale(1, 0)
 	render()
+	window.historyPanel, window.refreshHistory = overlay, render
 	window:SetUnread(0)
 	return overlay
 end
@@ -2080,6 +2146,32 @@ function Components:CreateProgressControl(config)
 	item.Value = math.clamp(cfg.Default or 0, 0, 1)
 	item.Running = false
 	local connection, playIcon, pauseIcon
+	local pending, sending, busy = {}, nil, false
+	local function report(value)
+		if not cfg.OnProgress or value == sending then
+			return
+		end
+		local count = #pending
+		if count > 0 and (pending[count] < 1 or value == 1) then
+			pending[count] = value
+		else
+			pending[count + 1] = value
+		end
+		if busy then
+			return
+		end
+		busy = true
+		task.spawn(function()
+			while #pending > 0 and not item.dead do
+				sending = table.remove(pending, 1)
+				local ok, err = pcall(cfg.OnProgress, sending)
+				if not ok then
+					warn("[Graphite] callback error: " .. tostring(err))
+				end
+			end
+			sending, busy = nil, false
+		end)
+	end
 	local function paint()
 		fill.Size = UDim2.fromScale(item.Value, 1)
 		playIcon.Frame.Visible = not item.Running
@@ -2096,7 +2188,7 @@ function Components:CreateProgressControl(config)
 	function item:Set(n)
 		self.Value = math.clamp(n, 0, 1)
 		paint()
-		Util.call(cfg.OnProgress, self.Value)
+		report(self.Value)
 	end
 	function item:Get()
 		return self.Value
@@ -2298,7 +2390,7 @@ function Components:CreateDropdown(config)
 		self.Value = clean
 		paintHeader()
 		if self.IsOpen then
-			list.Size = UDim2.new(1, 0, 0, render())
+			Anim.set(list, { Size = UDim2.new(1, 0, 0, render()) })
 		end
 		if not silent then
 			self:Fire(multi and { table.unpack(clean) } or clean)
@@ -2343,7 +2435,7 @@ function Components:CreateDropdown(config)
 		self.Value = sanitize(self.Value)
 		paintHeader()
 		if self.IsOpen then
-			list.Size = UDim2.new(1, 0, 0, render())
+			Anim.set(list, { Size = UDim2.new(1, 0, 0, render()) })
 		end
 	end
 	choose = function(option)
@@ -2375,7 +2467,7 @@ function Components:CreateDropdown(config)
 		search:GetPropertyChangedSignal("Text"):Connect(function()
 			query = string.lower(search.Text)
 			if item.IsOpen then
-				list.Size = UDim2.new(1, 0, 0, render())
+				Anim.set(list, { Size = UDim2.new(1, 0, 0, render()) })
 			end
 		end)
 	end
@@ -3568,19 +3660,31 @@ function Components:CreateThemeEditor()
 		table.insert(made, item)
 		return item
 	end
-	local names = {}
-	for name in pairs(Theme.Themes) do
-		table.insert(names, name)
+	local function themeNames()
+		local names = {}
+		for name in pairs(Theme.Themes) do
+			table.insert(names, name)
+		end
+		table.sort(names)
+		return names
 	end
-	table.sort(names)
 	local base = keep(self:CreateDropdown({
-		Name = "Base theme", Options = names, Default = Theme.Themes[Theme.Name] and Theme.Name or nil,
+		Name = "Base theme", Options = themeNames(), Default = Theme.Themes[Theme.Name] and Theme.Name or nil,
 		Callback = function(name)
 			if name then
 				Theme.set(name)
 			end
 		end,
 	}))
+	Theme.listeners[base] = function()
+		base:SetOptions(themeNames())
+		if Theme.Themes[Theme.Name] then
+			base:Set(Theme.Name, true)
+		end
+	end
+	base.maid:Add(function()
+		Theme.listeners[base] = nil
+	end)
 	local pending, scheduled = {}, false
 
 	local function queue(key, value)
@@ -4242,7 +4346,7 @@ function Window.new(config)
 	local view = self:Screen()
 	self.width = self.width or math.clamp(math.floor(view.X * 0.45), 640, 780)
 	self.height = self.height or math.clamp(math.floor(view.Y * 0.6), 420, 540)
-	self.metrics = Responsive.metrics(Responsive.mode(self:Screen(), Responsive.touch()), self.compact)
+	self.metrics = Responsive.metrics(Responsive.mode(self:Screen()), self.compact)
 	self.appliedCompact = self.compact
 
 	local ring = Util.create("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) })
@@ -4253,9 +4357,19 @@ function Window.new(config)
 
 	self.layer = Util.frame(gui, { Name = "Layer", Size = UDim2.fromScale(1, 1), ZIndex = 10 })
 	self.stack = Util.frame(self.layer, {
-		Name = "Notifications", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -12, 1, -12), ZIndex = 700,
+		Name = "Notifications", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -8, 0, 8), ZIndex = 700,
 	})
-	self.stackLayout = Util.list(self.stack, 0, false, { VerticalAlignment = Enum.VerticalAlignment.Bottom })
+	self.stackLayout = Util.list(self.stack, 0, false, { HorizontalAlignment = Enum.HorizontalAlignment.Right })
+	self.maid:Add(self.stackLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+		for _, other in ipairs(Library.Windows) do
+			if other ~= self then
+				other:PlaceNotifications()
+			end
+		end
+	end))
+	self.maid:Add(UserInputService:GetPropertyChangedSignal("MouseEnabled"):Connect(function()
+		self:Apply(false)
+	end))
 
 	local main = Util.frame(gui, { Name = "Window", BackgroundTransparency = 0, ClipsDescendants = true, Active = true, ZIndex = 1 })
 	self.main = main
@@ -4264,7 +4378,7 @@ function Window.new(config)
 		main.BackgroundTransparency = theme.Transparency
 	end)
 	Theme.corner(main, 1.5)
-	Theme.stroke(main)
+	self.mainStroke = Theme.stroke(main)
 
 	self:BuildTitleBar(config)
 	self:BuildBody()
@@ -4364,7 +4478,11 @@ function Window:BuildTitleBar(config)
 			self.moved = true
 			self.position = self:Clamp(origin + Vector2.new(delta.X, delta.Y), self.size)
 			Anim.set(self.main, { Position = UDim2.fromOffset(self.position.X, self.position.Y) })
-		end)
+		end, function()
+			if not self.destroyed then
+				self:PlaceNotifications()
+			end
+		end, drag)
 	end)
 end
 
@@ -4465,7 +4583,7 @@ function Window:BuildBody()
 			self.width = math.clamp(width + delta.X, self.minSize.X, math.max(self.minSize.X, math.min(self.maxSize.X, screen.X - origin.X - 8)))
 			self.height = math.clamp(height + delta.Y, self.minSize.Y, math.max(self.minSize.Y, math.min(self.maxSize.Y, screen.Y - origin.Y - 8)))
 			self:Apply(false)
-		end)
+		end, nil, grip)
 	end)
 end
 
@@ -4499,7 +4617,7 @@ function Window:BuildExtras(config)
 				open.Position = UDim2.new(0.5, math.clamp(origin.X.Offset + delta.X, -half, half),
 					0, math.clamp(origin.Y.Offset + delta.Y, 0, math.max(0, screen.Y - 40)))
 			end
-		end)
+		end, nil, open)
 	end)
 	open.Activated:Connect(function()
 		if not dragged then
@@ -4562,7 +4680,7 @@ end
 
 function Window:Geometry()
 	local screen = self:Screen()
-	local mode = Responsive.mode(screen, Responsive.touch())
+	local mode = Responsive.mode(screen)
 	if mode ~= self.metrics.Mode or self.compact ~= self.appliedCompact then
 		self.metrics = Responsive.metrics(mode, self.compact)
 		self.appliedCompact = self.compact
@@ -4607,15 +4725,34 @@ function Window:Geometry()
 	return position, size
 end
 
-function Window:PlaceNotifications()
-	local screen, touch = self:Screen(), self.metrics.Touch
-	local width = math.min(touch and 240 or 290, screen.X - 16)
-	local beside = screen.X - self.main.Position.X.Offset - self.size.X >= width + 10
-	local top, middle = touch and beside, touch and not beside
-	self.stack.Size = UDim2.new(0, width, 1, -12)
-	self.stack.AnchorPoint = Vector2.new(middle and 0.5 or 1, top and 0 or 1)
-	self.stack.Position = UDim2.new(middle and 0.5 or 1, middle and 0 or -8, top and 0 or 1, top and 8 or -4)
-	self.stackLayout.VerticalAlignment = top and Enum.VerticalAlignment.Top or Enum.VerticalAlignment.Bottom
+function Window:PlaceNotifications(position)
+	if not self.size then
+		return
+	end
+	local screen, m = self:Screen(), self.metrics
+	position = position or Vector2.new(self.main.Position.X.Offset, self.main.Position.Y.Offset)
+	local width = math.min(m.Touch and 240 or 290, screen.X - 16)
+	local margin = screen.X - position.X - self.size.X
+	if margin >= 196 then
+		width = math.min(width, margin - 16)
+	end
+	local top = 8
+	if self.visible and margin < width + 16 and position.Y < screen.Y * 0.35 then
+		local header = m.Title + (self.minimized and 6 or m.Control + 10)
+		top = math.floor(math.min(position.Y + header, screen.Y * 0.5))
+	end
+	for _, other in ipairs(Library.Windows) do
+		if other == self then
+			break
+		end
+		local used = other.stackLayout.AbsoluteContentSize.Y
+		if used > 0 then
+			top = math.max(top, (other.stackTop or 8) + used)
+		end
+	end
+	self.stackTop = top
+	self.stack.Size = UDim2.new(0, width, 1, -(top + 4))
+	self.stack.Position = UDim2.new(1, -8, 0, top)
 end
 
 function Window:Apply(animate)
@@ -4627,14 +4764,15 @@ function Window:Apply(animate)
 	local goal = { Position = UDim2.fromOffset(position.X, position.Y), Size = UDim2.fromOffset(size.X, size.Y) }
 	local tween
 	if animate then
-		tween = Anim.play(self.main, goal, 0.24)
+		tween = Anim.play(self.main, { Size = goal.Size }, 0.24)
+		Anim.play(self.main, { Position = goal.Position }, 0.24)
 	else
 		Anim.set(self.main, goal)
 	end
 	self:LayoutSidebar()
 	self:LayoutTitle()
 	self.titleRule.Visible = not self.minimized
-	self:PlaceNotifications()
+	self:PlaceNotifications(position)
 	if self.minimized and not animate then
 		self.body.Visible = false
 	end
@@ -4738,6 +4876,7 @@ function Window:SetMinimized(minimized)
 		self.body.Visible = true
 	end
 	local tween = self:Apply(true)
+	Anim.play(self.mainStroke, { Transparency = minimized and 1 or 0 }, 0.24)
 	if not minimized then
 		self.titleRule.Visible = false
 	end
@@ -4779,9 +4918,10 @@ function Window:SetVisible(visible)
 	end
 	self.visible = visible
 	self.openButton.Visible = not visible and self.showOpenButton
+	self:PlaceNotifications()
 	if not visible then
 		self:CloseOverlays()
-		Input.endDrag()
+		Input.endDrag(self.gui)
 		for _, child in ipairs(self.layer:GetChildren()) do
 			if child.Name == "Tooltip" then
 				child:Destroy()
@@ -5005,7 +5145,7 @@ function Window:Destroy()
 		end
 	end
 	self.overlays = {}
-	Input.endDrag()
+	Input.endDrag(self.gui)
 	for _, item in ipairs({ table.unpack(self.items) }) do
 		item:cleanup()
 	end
@@ -5015,6 +5155,9 @@ function Window:Destroy()
 	local index = table.find(Library.Windows, self)
 	if index then
 		table.remove(Library.Windows, index)
+	end
+	for _, other in ipairs(Library.Windows) do
+		other:PlaceNotifications()
 	end
 end
 
@@ -5037,6 +5180,9 @@ function Library:RegisterTheme(name, colors)
 		error("[Graphite] RegisterTheme(name, colors): name must be a string", 2)
 	end
 	Theme.Themes[name] = Theme.merge(Theme.Themes.Dark, Util.check(colors, "RegisterTheme"), "RegisterTheme")
+	for _, listener in pairs(Theme.listeners) do
+		listener()
+	end
 end
 
 function Library:GetTheme()
