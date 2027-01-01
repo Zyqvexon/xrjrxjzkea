@@ -6,7 +6,7 @@ local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
-local Library = { Version = "0.0.8", Windows = {} }
+local Library = { Version = "0.0.9", Windows = {} }
 local Util, Maid, Anim, Theme = {}, {}, {}, {}
 local Icons, Responsive, Input, Overlay = {}, {}, {}, {}
 local Base, Components, Window = {}, {}, {}
@@ -299,6 +299,10 @@ function Anim.reveal(panel, open)
 	local current = panel.Visible and panel.AbsoluteSize.Y or 0
 	panel.Visible, panel.ClipsDescendants = true, true
 	local full = layout and layout.AbsoluteContentSize.Y or 0
+	local padding = panel:FindFirstChildOfClass("UIPadding")
+	if padding and full > 0 then
+		full = full + padding.PaddingTop.Offset + padding.PaddingBottom.Offset
+	end
 	local function settle()
 		panel.AutomaticSize = Enum.AutomaticSize.Y
 		panel.Size = UDim2.new(1, 0, 0, 0)
@@ -2317,8 +2321,10 @@ function Components:CreateDropdown(config)
 	local options = { table.unpack(cfg.Options or {}) }
 	local placeholder = cfg.Placeholder or (multi and "Select options" or "Select an option")
 	local body = item:Body()
+	local holder = block(body, 1)
+	Util.list(holder, 0)
 
-	local header = Util.button(body, { Size = UDim2.new(1, 0, 0, m.Control), BackgroundTransparency = 0, LayoutOrder = 1 })
+	local header = Util.button(holder, { Size = UDim2.new(1, 0, 0, m.Control), BackgroundTransparency = 0, LayoutOrder = 1 })
 	hoverTint(header, "Secondary")
 	Theme.corner(header, 0.75)
 	local _, restyleEdge = Theme.stroke(header)
@@ -2331,29 +2337,43 @@ function Components:CreateDropdown(config)
 	})
 	local chevron = centered(Icons.make(slot, "chevron-down", 16, "SubText"))
 
-	local panel = block(body, 2, { Visible = false })
+	local drawer = Util.frame(holder, { Size = UDim2.new(1, 0, 0, 0), ClipsDescendants = true, Visible = false, LayoutOrder = 2 })
+	local panel = Util.frame(drawer, { Size = UDim2.new(1, 0, 0, 0) })
+	Util.pad(panel, 6, 1, 1, 1)
 	Util.list(panel, 4)
+	local rowHeight, dividerSpace = m.Control + 2, 11
+	local chrome = 7 + (cfg.Searchable and m.Control + 4 or 0)
 	local query = ""
 	local search
 	if cfg.Searchable then
 		local field = Util.frame(panel, { Size = UDim2.new(1, 0, 0, m.Control), BackgroundTransparency = 0, LayoutOrder = 1 })
 		Theme.bind(field, { BackgroundColor3 = "Secondary" })
 		Theme.corner(field, 0.75)
+		local _, fieldEdge = Theme.stroke(field)
 		Util.pad(field, 0, 10)
+		local glass = Icons.make(field, "search", 14, "SubText")
+		glass.Frame.AnchorPoint = Vector2.new(0, 0.5)
+		glass.Frame.Position = UDim2.fromScale(0, 0.5)
 		search = Util.create("TextBox", {
-			BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Text = "", PlaceholderText = "Search options",
-			TextSize = m.Text, ClearTextOnFocus = false, TextXAlignment = Enum.TextXAlignment.Left, Parent = field,
+			BackgroundTransparency = 1, Position = UDim2.fromOffset(22, 0), Size = UDim2.new(1, -22, 1, 0),
+			Text = "", PlaceholderText = "Search options", TextSize = m.Text, ClearTextOnFocus = false,
+			TextXAlignment = Enum.TextXAlignment.Left, ClipsDescendants = true, Parent = field,
 		})
 		Theme.bind(search, { TextColor3 = "Text", PlaceholderColor3 = "SubText", Font = "Font" })
+		search.Focused:Connect(function()
+			fieldEdge({ Color = "Accent" }, 0.12)
+		end)
+		search.FocusLost:Connect(function()
+			fieldEdge({ Color = "Border" }, 0.12)
+		end)
 	end
 	local list = Util.scroller(panel, { Size = UDim2.new(1, 0, 0, 0), LayoutOrder = 2 })
 	list.BackgroundTransparency = 0
 	Theme.bind(list, { BackgroundColor3 = "Secondary" })
-	Theme.corner(list, 0.75)
+	Theme.corner(list)
 	Theme.stroke(list)
-	Util.pad(list, 4, 4)
+	Util.pad(list, 5, 5)
 	Util.list(list, 0, false, { HorizontalAlignment = Enum.HorizontalAlignment.Center })
-	local rowHeight = m.Control + 4
 
 	local function sanitize(value)
 		if multi then
@@ -2404,9 +2424,10 @@ function Components:CreateDropdown(config)
 					selected = item.Value == option
 				end
 				if count > 1 then
-					local line = Util.frame(list, { Size = UDim2.new(1, -20, 0, 1), BackgroundTransparency = 0, LayoutOrder = count * 2 - 1 })
+					local spacer = Util.frame(list, { Size = UDim2.new(1, 0, 0, dividerSpace), LayoutOrder = count * 2 - 1 })
+					local line = Util.frame(spacer, { Size = UDim2.new(1, -24, 0, 1), Position = UDim2.fromOffset(12, 5), BackgroundTransparency = 0 })
 					Theme.bind(line, { BackgroundColor3 = "Border" })
-					table.insert(rows, line)
+					table.insert(rows, spacer)
 				end
 				local row = Util.button(list, { Size = UDim2.new(1, 0, 0, rowHeight), LayoutOrder = count * 2, BackgroundTransparency = selected and 0 or 1 })
 				if selected then
@@ -2414,7 +2435,7 @@ function Components:CreateDropdown(config)
 				else
 					hoverFade(row)
 				end
-				Theme.corner(row, 0.6)
+				Theme.corner(row, 0.75)
 				Util.pad(row, 0, 10)
 				row.SelectionImageObject = window.focusRing
 				local label = Util.text(row, tostring(option), {
@@ -2440,7 +2461,7 @@ function Components:CreateDropdown(config)
 			table.insert(rows, none)
 		end
 		local visible = math.clamp(count, 1, 5)
-		return visible * rowHeight + visible - 1 + 8
+		return visible * rowHeight + (visible - 1) * dividerSpace + 10
 	end
 	local function same(a, b)
 		if not multi then
@@ -2459,6 +2480,34 @@ function Components:CreateDropdown(config)
 
 	item.Value = sanitize(cfg.Default)
 	item.IsOpen = false
+	local turn, goal = 0, 0
+	local function resize(duration)
+		local height = render()
+		local size = UDim2.new(1, 0, 0, chrome + height)
+		goal = chrome + height
+		panel.Size = size
+		if drawer.Visible then
+			Anim.play(list, { Size = UDim2.new(1, 0, 0, height) }, duration)
+		else
+			Anim.set(list, { Size = UDim2.new(1, 0, 0, height) })
+			Anim.set(drawer, { Size = UDim2.new(1, 0, 0, 0) })
+			drawer.Visible = true
+		end
+		Anim.play(drawer, { Size = size }, duration)
+	end
+	local function refresh()
+		if not item.IsOpen then
+			return
+		end
+		local before = goal
+		local height = render()
+		goal = chrome + height
+		if goal ~= before then
+			panel.Size = UDim2.new(1, 0, 0, goal)
+			Anim.play(list, { Size = UDim2.new(1, 0, 0, height) }, 0.2)
+			Anim.play(drawer, { Size = UDim2.new(1, 0, 0, goal) }, 0.2)
+		end
+	end
 	function item:Set(value, silent)
 		local clean = sanitize(value)
 		if not multi and value ~= nil and clean == nil then
@@ -2469,9 +2518,7 @@ function Components:CreateDropdown(config)
 		end
 		self.Value = clean
 		paintHeader()
-		if self.IsOpen then
-			Anim.set(list, { Size = UDim2.new(1, 0, 0, render()) })
-		end
+		refresh()
 		if not silent then
 			self:Fire(multi and { table.unpack(clean) } or clean)
 		end
@@ -2491,12 +2538,10 @@ function Components:CreateDropdown(config)
 		end
 		window.openDropdown = self
 		self.IsOpen = true
-		Anim.play(chevron.Frame, { Rotation = 180 }, 0.22)
+		turn = turn + 1
+		Anim.play(chevron.Frame, { Rotation = 180 }, 0.24)
 		restyleEdge({ Color = "SubText" }, 0.15)
-		panel.Visible = true
-		local height = render()
-		Anim.set(list, { Size = UDim2.new(1, 0, 0, 0) })
-		Anim.play(list, { Size = UDim2.new(1, 0, 0, height) }, 0.22)
+		resize(0.24)
 	end
 	function item:Close()
 		if not self.IsOpen then
@@ -2506,19 +2551,21 @@ function Components:CreateDropdown(config)
 		if window.openDropdown == self then
 			window.openDropdown = nil
 		end
-		Anim.play(chevron.Frame, { Rotation = 0 }, 0.16)
+		turn = turn + 1
+		local mine = turn
+		Anim.play(chevron.Frame, { Rotation = 0 }, 0.22)
 		restyleEdge({ Color = "Border" }, 0.15)
-		Anim.after(Anim.play(list, { Size = UDim2.new(1, 0, 0, 0) }, 0.16), function()
-			panel.Visible = false
+		Anim.after(Anim.play(drawer, { Size = UDim2.new(1, 0, 0, 0) }, 0.22), function()
+			if mine == turn then
+				drawer.Visible = false
+			end
 		end)
 	end
 	function item:SetOptions(newOptions)
 		options = { table.unpack(newOptions) }
 		self.Value = sanitize(self.Value)
 		paintHeader()
-		if self.IsOpen then
-			Anim.set(list, { Size = UDim2.new(1, 0, 0, render()) })
-		end
+		refresh()
 	end
 	item.onDisabled = function(disabled)
 		if disabled then
@@ -2553,9 +2600,7 @@ function Components:CreateDropdown(config)
 	if search then
 		search:GetPropertyChangedSignal("Text"):Connect(function()
 			query = string.lower(search.Text)
-			if item.IsOpen then
-				Anim.set(list, { Size = UDim2.new(1, 0, 0, render()) })
-			end
+			refresh()
 		end)
 	end
 	item.maid:Add(function()
@@ -3096,8 +3141,11 @@ function Components:CreateColorPicker(config)
 	end
 
 	local function build()
-		panel = block(item:Body(), 1, { Visible = false })
+		local outer = item:Body():FindFirstChildOfClass("UIPadding")
+		outer.PaddingTop, outer.PaddingBottom = UDim.new(0, 0), UDim.new(0, 0)
+		panel = block(item.body, 1, { Visible = false })
 		Util.list(panel, 10)
+		Util.pad(panel, 2, 0, 10, 0)
 		field = Util.frame(panel, { Size = UDim2.new(1, 0, 0, 130), BackgroundTransparency = 0, LayoutOrder = 1 })
 		Theme.corner(field, 0.5)
 		for _, layer in ipairs({ { 0, Color3.new(1, 1, 1), 0, 1 }, { 90, Color3.new(0, 0, 0), 1, 0 } }) do
@@ -4391,7 +4439,7 @@ function Window.new(config)
 		width = config.Width, height = config.Height,
 		minSize = config.MinSize or Vector2.new(460, 300), maxSize = config.MaxSize or Vector2.new(1100, 760),
 		sidebarWidth = config.SidebarWidth or 172, confirmClose = config.ConfirmClose ~= false,
-		visible = true, minimized = false, maximized = false, drawerOpen = false,
+		visible = true, minimized = false, maximized = false, drawerOpen = false, transition = 0,
 	}, Window)
 	self.toggleKey = hotkey(config.ToggleKey, "RightShift")
 	self.paletteKey = hotkey(config.PaletteKey, "K")
@@ -4502,7 +4550,7 @@ end
 
 function Window:BuildTitleBar(config)
 	local m = self.metrics
-	local bar = Util.frame(self.main, { Name = "TitleBar", Size = UDim2.new(1, 0, 0, m.Title) })
+	local bar = Util.frame(self.main, { Name = "TitleBar", ZIndex = 26, Size = UDim2.new(1, 0, 0, m.Title) })
 	self.titleBar = bar
 	local rule = Util.frame(bar, { Size = UDim2.new(1, 0, 0, 1), Position = UDim2.new(0, 0, 1, -1), BackgroundTransparency = 0 })
 	self.titleRule = rule
@@ -4575,6 +4623,10 @@ end
 function Window:BuildBody()
 	local body = Util.frame(self.main, { Name = "Body", ClipsDescendants = true })
 	self.body = body
+	local cover = Util.frame(self.main, { Name = "Cover", ZIndex = 25, Visible = false })
+	self.cover = cover
+	Theme.bind(cover, { BackgroundColor3 = "Background" })
+	Theme.corner(cover, 1.5)
 	local sidebar = Util.frame(body, { Name = "Sidebar", ZIndex = 6 })
 	self.sidebar = sidebar
 	Theme.bind(sidebar, { BackgroundColor3 = "Secondary" })
@@ -4792,11 +4844,9 @@ function Window:Geometry()
 		height = math.min(math.clamp(self.height, self.minSize.Y, self.maxSize.Y), roomY)
 	end
 	local full = math.floor(height)
+	self.fullHeight = full
 	if self.minimized then
 		height = self.metrics.Title
-		if mode == "Phone" then
-			width = math.min(width, 340)
-		end
 	end
 	local size = Vector2.new(math.floor(width), math.floor(height))
 	local position
@@ -4840,7 +4890,29 @@ function Window:PlaceNotifications(position)
 	self.stack.Position = UDim2.new(1, -8, 0, top)
 end
 
-function Window:Apply(animate)
+function Window:Settle()
+	self.transition = self.transition + 1
+	self.animating = false
+	local minimized = self.minimized
+	self.body.Visible = not minimized
+	self.cover.Visible = false
+	Anim.set(self.titleRule, { BackgroundTransparency = minimized and 1 or 0 })
+	self.titleRule.Visible = not minimized
+	Anim.set(self.mainStroke, { Transparency = minimized and 1 or 0 })
+	self:LayoutTitle()
+	self.grip.Visible = self.resizable and self.metrics.Mode ~= "Phone" and not minimized and not self.maximized
+end
+
+function Window:SettleAfter(tween)
+	local turn = self.transition
+	Anim.after(tween, function()
+		if turn == self.transition and not self.destroyed then
+			self:Settle()
+		end
+	end)
+end
+
+function Window:Apply(animate, duration, style, direction)
 	if self.destroyed then
 		return
 	end
@@ -4849,19 +4921,19 @@ function Window:Apply(animate)
 	local goal = { Position = UDim2.fromOffset(position.X, position.Y), Size = UDim2.fromOffset(size.X, size.Y) }
 	local tween
 	if animate then
-		tween = Anim.play(self.main, { Size = goal.Size }, 0.24)
-		Anim.play(self.main, { Position = goal.Position }, 0.24)
+		tween = Anim.play(self.main, { Size = goal.Size }, duration or 0.24, style, direction)
+		Anim.play(self.main, { Position = goal.Position }, duration or 0.24, style, direction)
 	else
 		Anim.set(self.main, goal)
 	end
 	self:LayoutSidebar()
 	self:LayoutTitle()
-	self.titleRule.Visible = not self.minimized
 	self:PlaceNotifications(position)
-	if self.minimized and not animate then
-		self.body.Visible = false
+	if animate then
+		self.grip.Visible = false
+	else
+		self:Settle()
 	end
-	self.grip.Visible = self.resizable and self.metrics.Mode ~= "Phone" and not self.minimized and not self.maximized
 	return tween
 end
 
@@ -4881,7 +4953,13 @@ function Window:LayoutTitle()
 	self.names.Position = UDim2.fromOffset(showBadge and 38 or 0, 0)
 	self.names.Size = UDim2.new(1, showBadge and -38 or 0, 1, 0)
 	self.body.Position = UDim2.fromOffset(0, m.Title)
-	self.body.Size = UDim2.new(1, 0, 1, -m.Title)
+	if self.minimized or self.animating then
+		self.body.Size = UDim2.new(1, 0, 0, math.max(0, self.fullHeight - m.Title))
+	else
+		self.body.Size = UDim2.new(1, 0, 1, -m.Title)
+	end
+	self.cover.Position = UDim2.fromOffset(0, m.Title - 16)
+	self.cover.Size = UDim2.new(1, 0, 1, 16 - m.Title)
 end
 
 function Window:IsSidebarCollapsed()
@@ -4970,22 +5048,20 @@ function Window:SetMinimized(minimized)
 		return
 	end
 
-	if self.moved then
-		self.position = Vector2.new(self.main.Position.X.Offset, self.main.Position.Y.Offset)
-	end
 	self.minimized = minimized
-	if not minimized then
-		self.body.Visible = true
+	self.transition = self.transition + 1
+	self.animating = true
+	local cover, rule = self.cover, self.titleRule
+	if not self.body.Visible then
+		cover.BackgroundTransparency, rule.BackgroundTransparency = 0, 1
 	end
-	local tween = self:Apply(true)
-	Anim.play(self.mainStroke, { Transparency = minimized and 1 or 0 }, 0.24)
-	if not minimized then
-		self.titleRule.Visible = false
-	end
-	Anim.after(tween, function()
-		self.body.Visible = not self.minimized
-		self.titleRule.Visible = not self.minimized
-	end)
+	self.body.Visible, cover.Visible, rule.Visible = true, true, true
+	local duration, style, direction = 0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.InOut
+	local tween = self:Apply(true, duration, style, direction)
+	Anim.play(self.mainStroke, { Transparency = minimized and 1 or 0 }, duration, style, direction)
+	Anim.play(rule, { BackgroundTransparency = minimized and 1 or 0 }, duration, style, direction)
+	Anim.play(cover, { BackgroundTransparency = minimized and 0 or 1 }, duration, style, direction)
+	self:SettleAfter(tween)
 end
 
 function Window:SetMaximized(maximized)
@@ -5002,7 +5078,7 @@ function Window:SetMaximized(maximized)
 	self.maximized = maximized
 	self.maximizeGlyph.Frame.Visible = not maximized
 	self.restoreGlyph.Frame.Visible = maximized
-	self:Apply(true)
+	self:SettleAfter(self:Apply(true))
 end
 
 function Window:CloseOverlays()
