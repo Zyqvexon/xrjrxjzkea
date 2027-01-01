@@ -15,6 +15,39 @@
     ]
   },
   {
+  "Name": "[GODS👑] Fight Chickens!!!",
+  "Description": "Start with a toothpick and roll for OP weapons! Shred chickens by the hundreds, grab the coins they drop, upgrade until you're unstoppable, beat more than 20 Godly bosses, hunt Godly weapons, defeat the Chicken God, explore the Void update with new worlds and bosses, and climb the Tower of Gods.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/035.lua",
+  "ImageAssetId": "rbxassetid://83496346221641",
+  "TagType": "HOT",
+  "LastUpdated": 1798770825,
+  "PlaceId": 114787762634746,
+  "Category": "Simulator",
+  "Tags": ["Simulator", "Chickens", "Fight", "Weapons", "RNG", "Luck", "Bosses", "Upgrades", "Horde", "Progression"]
+}, 
+  {
+  "Name": "[♾️ENDGAME] Height RNG 📏",
+  "Description": "Roll for random heights and grow your character as you discover rarer results. Collect coins, upgrade your luck and roll speed, unlock new worlds, discover runes, and climb the global leaderboards. Features 125 rarities, daily rewards, achievements, and automatic rolling.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/036.lua",
+  "ImageAssetId": "rbxassetid://84288904048684",
+  "TagType": "HOT",
+  "LastUpdated": 1798770825,
+  "PlaceId": 81184490179594,
+  "Category": "Simulator",
+  "Tags": ["Simulator", "RNG", "Height", "Luck", "Rolling", "Runes", "Upgrades", "Worlds", "Leaderboard", "Progression"]
+  },
+  {
+  "Name": "Spear and Hatch",
+  "Description": "Master your throws and hatch legendary creatures! Train to gain Power and unlock new worlds, collect powerful spears for more luck, earn money even while offline, explore 32 worlds across two realms, discover rare sizes, rarities and mutations, fuse creatures into Eclipse variants, experience an epic storyline and cinematic boss fights, unlock exclusive titles, auras and rare rewards, and compete on global leaderboards.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/032.lua",
+  "ImageAssetId": "rbxassetid://102632770051343",
+  "TagType": "HOT",
+  "LastUpdated": 1798770825,
+  "PlaceId": 110001648522881,
+  "Category": "Simulator",
+  "Tags": ["Simulator", "Throwing", "Hatching", "Luck", "Spears", "Creatures", "Worlds", "Upgrades", "Leaderboard", "Progression"]
+  },
+  {
   "Name": "Anomaly Elevator",
   "Description": "Enter a mysterious elevator and explore strange floors filled with unusual events and unexpected encounters. Observe your surroundings, identify anomalies, and survive each strange experience as you progress through the elevator.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/033.lua",
