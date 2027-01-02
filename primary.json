@@ -15,6 +15,17 @@
     ]
   },
   {
+  "Name": "[V13] Blox Loot",
+  "Description": "Defeat monsters, collect valuable loot, and equip powerful weapons and armor to strengthen your character. Level up, assign stat points, explore different areas, and discover new equipment and monsters. Update V13 introduces the Swamp area, new equipment sets, and additional enemies.",
+  "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/037.lua",
+  "ImageAssetId": "rbxassetid://85053156322120",
+  "TagType": "HOT",
+  "LastUpdated": 1798856865,
+  "PlaceId": 120704669141193,
+  "Category": "RPG",
+  "Tags": ["RPG", "Action RPG", "Loot", "Monsters", "Equipment", "Armor", "Leveling", "Stat Points", "Exploration", "Progression"]
+},
+  {
   "Name": "[GODS👑] Fight Chickens!!!",
   "Description": "Start with a toothpick and roll for OP weapons! Shred chickens by the hundreds, grab the coins they drop, upgrade until you're unstoppable, beat more than 20 Godly bosses, hunt Godly weapons, defeat the Chicken God, explore the Void update with new worlds and bosses, and climb the Tower of Gods.",
   "RawUrl": "https://raw.githubusercontent.com/Zyqvexon/q7vx2n9k4m8z/refs/heads/main/035.lua",
